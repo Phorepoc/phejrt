@@ -1,6 +1,6 @@
 # phejrt
 
-The Java runtime for Phorepoc OS: phoneME Feature (CLDC-HI 1.1 with its portable C interpreter, MIDP 2.1) and our own
+The Java runtime for Phorepoc OS: phoneME Feature (CLDC-HI 1.1 with its portable C interpreter, MIDP 2.1) and Phorepoc's own
 "javacall" platform layer (window server, keys and touch, fonts, files, timers). A MIDlet suite installs as an ordinary
 package; every MIDlet gets its own entry, name and icon in the menu. Two packages come out of this repository, through
 Catalogue:
@@ -8,15 +8,15 @@ Catalogue:
 - `phejava-runtime-x32.sis` -- the runtime (phemidp.exe), its skin, the licences and the written source offer;
 - `phejava-demo-x32.sis` -- two demo MIDlets (a form and a canvas) that depend on the runtime.
 
-We don't keep a copy of phoneME here. `recipes/j1-host.sh` fetches the tree pinned in `sources.lock` and applies
-`patches/`. This repository holds the patches, our javacall port (`javacall/phehost`), the build and packaging recipes and
+This repository does not keep a copy of phoneME. `recipes/j1-host.sh` fetches the tree pinned in `sources.lock` and applies
+`patches/`. This repository holds the patches, Phorepoc's javacall port (`javacall/phehost`), the build and packaging recipes and
 the registry entries.
 
 ## Building (CI: `.github/workflows/release.yml`)
 
 The pdk's `package.yml` builds `package.conf` on every push to main and releases what Conventional Commits ask for:
 
-1. `recipes/prepare.sh` (on the runner, with a JDK 8 and gcc-multilib): `j1-host.sh` (phoneME's host build with our port),
+1. `recipes/prepare.sh` (on the runner, with a JDK 8 and gcc-multilib): `j1-host.sh` (phoneME's host build with Phorepoc's port),
    `j2-host.sh` (the headless run that checks it), `j3-gen.sh` (the C-interpreter VM, MIDP, and the Symbian `.mmp` from
    their compiler commands), all under `$PHOREPOC_BUILD/jrt`, bind-mounted at `/build` because the generated sources name
    each other by absolute path.
@@ -29,7 +29,7 @@ The pdk's `package.yml` builds `package.conf` on every push to main and releases
 - `patches/`: phoneME's 2007 makefiles with a current gcc (0001), host-build fixes (0003), the C-interpreter configuration
   for the javacall platform (0004), a breakpoint that aborts on Symbian (0005), the x32 double word order (0006), a clean
   exit status (0007).
-- `javacall/phehost`: our javacall implementation: libc memory and files, pthread events and timers, an RGB565 display with
+- `javacall/phehost`: Phorepoc's javacall implementation: libc memory and files, pthread events and timers, an RGB565 display with
   a window-server window on Symbian (phe_symbian.cpp), key and pointer input, built-in bitmap fonts.
 - `os/src/phejlaunch`: the per-suite launcher (a copy per application, with its UID); `os/src/phejdrv`: the boot-test driver.
 - `recipes/`: the build (`j1-host.sh`, `j2-host.sh`, `j3-gen.sh`, `gen_mmp_midp.py`), the packer (`j5-pack.py`), and the
@@ -60,7 +60,7 @@ events, so `HelloJ1.startApp` is not reached. The javacall `runMidlet` exits at 
 `javacall_platform_defs.h`; `linux_x86_emul` only a JSR 177 card simulator, `linux_x86_cdc` only JSR 120/135/CDC
 pieces. The one functional MIDP javacall port is `win32` (GDI + Win32 events). `midp/build/linux_fb_gcc` is a real Linux
 port but draws to a Qt virtual framebuffer (it needs `/tmp/.qtvfb_mouse-0` and qvfb). So a MIDlet on the host needs a
-small headless javacall port of our own (os/time, event queue, lifecycle start, a memory lcd): that is the first
+small headless Phorepoc javacall port (os/time, event queue, lifecycle start, a memory lcd): that is the first
 deliverable of J2/J3, and the same code is what the Symbian port starts from.
 
 Recipe notes (the makefiles are 2007): they need explicit `TOOLS_DIR`, `CLDC_DIR`, `PCSL_DIR`, `JAVACALL_DIR`,
@@ -69,9 +69,9 @@ a 32-bit gcc wrapper replaces `-static` (the static multilib libm lacks `fmod`);
 (parallel `-j` races on generated headers). `patches/0003`: `Key` -> `KeymapKey` (stub keymap), `--end-group` without
 `-Xlinker`, `socket_notify` also for the `stubs` platform, and a headless display in the stub `lfjport`.
 
-## J2: our headless javacall port, HelloJ1 on the host (2026-11-18)
+## J2: the headless javacall port, HelloJ1 on the host (2026-11-18)
 
-`javacall/phehost` is our own javacall implementation for a Linux host (GPL-2.0-only; the structure follows the
+`javacall/phehost` is Phorepoc's own javacall implementation for a Linux host (GPL-2.0-only; the structure follows the
 phoneME `stubs` directory, the code is new): libc memory, POSIX file/dir (UTF-16 names to UTF-8; `$PHE_JAVA_HOME`,
 `$PHE_JAVA_CONFIG`), pthread os/mutex/condition, a blocking event queue (`javacall_event_send/receive`), the event-queue
 lock, timers (one thread each), lifecycle logging, logging to stdout, and one headless RGB565 display (240x320, or

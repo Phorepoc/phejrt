@@ -1,9 +1,9 @@
-phejrt: the Java runtime (phoneME Feature VM and MIDP 2.1 with our javacall port) for Phorepoc, on Symbian
+phejrt: the Java runtime (phoneME Feature VM and MIDP 2.1 with Phorepoc's javacall port) for Phorepoc, on Symbian
 Copyright The Phorepoc Authors (see AUTHORS)
 
 Phorepoc was founded by Kyriakos Bompotis.
 
-Our files (os/src, javacall/phehost, recipes, registry, patches) are licensed under the GNU General Public License, version 2 only (LICENSE),
+Phorepoc's files (os/src, javacall/phehost, recipes, registry, patches) are licensed under the GNU General Public License, version 2 only (LICENSE),
 the licence of phoneME, which they build and patch into one executable. A built VM is therefore GPL-2.0-only as a whole.
 
 phoneME itself is not copied here: recipes/j1-host.sh fetches the tree named in sources.lock (the archived phoneME
