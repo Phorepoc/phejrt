@@ -7,9 +7,7 @@
 # (gen_mmp_midp.py) into $J1_WORK/j3. Run after recipes/j1-host.sh build and recipes/j2-host.sh (same J1_WORK); the
 # result is also a host regression: the C-interpreter runMidlet runs HelloJ1 here before anything is built for Symbian.
 #
-# The x32 half (in the phorepoc-x86 container, with the private repo's emitter):
-#   PHE_J3_WORK=$J1_WORK MMP_JOBS=4 python3 emitter/build_mmp_x32.py phemidp      (key: emitter/components_phemidp.py)
-# $J1_WORK must be visible at the same path in that container (a volume): the generated sources include each other by
+# $J1_WORK must be visible at the same path in the container that compiles the .mmp (a volume): the generated sources include each other by
 # absolute path. MMP_JOBS=4: the merged VM sources are big (24 parallel compiles exceeded 6 GB).
 set -eu
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); PMS=$(dirname "$HERE")

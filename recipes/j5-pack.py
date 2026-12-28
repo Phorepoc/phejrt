@@ -20,8 +20,7 @@ The runtime package carries phemidp.exe, the Java configuration (skin, keystore)
 source offer; a suite package depends on it (--runtime-uid, --runtime-version). Nothing is signed (Phorepoc installs unsigned).
 
 Needs: the pdk's tools/emitter (sis.py, e32image.py, mmp.py; env PHOREPOC_PDK, default ../pdk), and for the registration and
-icon the private repo (env PHE_REPO: tools/rsc.py, tools/host/bin/{rcomp,mifconv,svgtbinencode}.exe; run on Windows or
-with the Linux builds of those tools). Source offer and licences: this repository's NOTICE, SOURCE-OFFER.txt, LICENSES/.
+icon rcomp and mifconv: those of the toolchain image, or a folder with tools/rsc.py and tools/host/bin (env PHE_REPO). Source offer and licences: this repository's NOTICE, SOURCE-OFFER.txt, LICENSES/.
 """
 import argparse
 import os
@@ -69,7 +68,7 @@ def with_caps(img, caps):
 def repo():
     r = os.environ.get("PHE_REPO")
     if not r:
-        sys.exit("j5-pack: set PHE_REPO to the private repo checkout (rcomp, mifconv: tools/host/bin)")
+        sys.exit("j5-pack: rcomp and mifconv not found; set PHE_REPO to a folder with tools/host/bin")
     return r
 
 
